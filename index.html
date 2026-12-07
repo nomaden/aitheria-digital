@@ -226,6 +226,8 @@
   .howto-shot{margin:12px 0 4px}
   .howto-shot img{width:230px;max-width:72%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(120,84,30,.16);background:#111}
   .howto-shot figcaption{margin-top:7px;font-size:.8rem;color:var(--ink3)}
+  .tutorial-video{max-width:360px;margin:4px 0 8px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 24px rgba(120,84,30,.16);background:#111}
+  .tutorial-video iframe{width:100%;height:100%;border:0;display:block}
   .gloss-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .gloss-grid>div{border-radius:12px;padding:14px 16px}
   .gloss-grid b{display:block;margin-bottom:3px}
@@ -512,6 +514,7 @@ var PRODUCTS = [
     priceOld: "Rp99.000",
     saveNote: "Lagi promo — hemat Rp79.000 dari harga normal.",
     buyUrl: "https://lynk.id/muhjamilz/4lr424je61mz",
+    tutorialVideo: "_t6hhD50wTk",
     chips: ["Mode Badai", "Mode Pemandangan", "Mode ASMR", "Prompt Gambar + Video", "Anti-Drift"],
     about: [
       "Pernah pengin bikin video badai yang kelihatan nyata — awan hitam, petir nyambar, hujan miring kena angin — tapi prompt yang kamu tulis hasilnya malah kayak kartun? <strong>Studio Prompt Badai</strong> dibuat buat masalah itu. Kamu tinggal pilih adegannya, atur sedikit, lalu salin prompt yang udah jadi. Nggak perlu hafal istilah teknis, nggak perlu coba-coba belasan kali sampai kredit habis.",
@@ -552,6 +555,7 @@ var PRODUCTS = [
     priceOld: "",
     saveNote: "",
     buyUrl: "https://lynk.id/muhjamilz/1lmynl9nwgge",
+    tutorialVideo: "zGTr1DfOqEw",
     chips: ["34 Preset (Dropdown)", "9 Kategori Rute", "28 Aksi", "POV Realistis", "Anti-Drift"],
     about: [
       "Video POV orang manjat di ketinggian itu nagih banget ditonton — kaki di anak tangga besi yang hilang ke kabut, tangan cengkeram batang pohon basah pas hujan, jurang jauh di bawah. Masalahnya, nyuruh AI bikin yang kayak gitu susah: hasilnya sering ngayal, orangnya tiba-tiba berubah, kameranya muter nggak jelas. <strong>Sky Ladder Studio</strong> ngeracik prompt-nya buatmu sampai beres — kamu tinggal fokus bikin kontennya.",
@@ -631,6 +635,7 @@ function detailHTML(p){
   var faq = p.faq.map(function(f){
     return '<details class="faq glass-soft"><summary>' + esc(f.q) + '</summary><div class="faq-body"><p>' + esc(f.a) + '</p></div></details>';
   }).join('');
+  var video = p.tutorialVideo ? '<h2 class="display">Video Tutorial</h2><div class="tutorial-video"><iframe src="https://www.youtube.com/embed/' + p.tutorialVideo + '" title="Video tutorial ' + esc(p.name) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Tutorial lengkapnya — dari buka aplikasi sampai videonya jadi di Google Flow.</p>' : '';
   return '<div class="detail-grid">' +
     '<div class="detail-media">' +
       '<img src="' + p.img + '" alt="' + esc(p.imgAlt) + '" />' +
@@ -657,7 +662,7 @@ function detailHTML(p){
       '<h2 class="display">Tentang Produk Ini</h2>' + about +
       '<h2 class="display">Isi Paket</h2><ul class="pack-list">' + pack + '</ul>' +
       '<p style="margin-top:12px">Semuanya kamu terima sebagai <strong>akses</strong> setelah bayar di lynk.id: halaman web aplikasinya langsung bisa dibuka, panduannya tinggal dibaca, video tutorialnya tinggal ditonton.</p>' +
-      '<h2 class="display">Cara Pakai Singkat</h2><ol class="howto">' + howto + '</ol>' +
+      '<h2 class="display">Cara Pakai Singkat</h2><ol class="howto">' + howto + '</ol>' + video +
       '<h2 class="display">Istilah, Dijelasin Gampang</h2><div class="gloss-grid">' + gloss + '</div>' +
       '<h2 class="display">Yang Sering Ditanyakan</h2>' + faq +
       '<div class="detail-cta">' +
