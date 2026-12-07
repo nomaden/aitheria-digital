@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Aitheria Digital — tools prompt siap pakai buat kreator video AI. Studio Prompt Badai & Sky Ladder Studio. Sekali bayar, bayar aman lewat lynk.id." />
+<link rel="icon" href="data:," />
+<title>Aitheria Digital — Prompt, Tools &amp; Akses Aplikasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#292019;
+    --ink2:#6f6154;
+    --ink3:#9a8a76;
+    --amber:#d97706;
+    --amber-hi:#f59e0b;
+    --deep:#b45309;
+    --amber-soft:rgba(254,243,199,.8);
+    --line:rgba(146,110,55,.28);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(900px 520px at 12% -6%, rgba(245,166,35,.30), transparent 60%),
+      radial-gradient(820px 520px at 96% 6%, rgba(125,211,252,.34), transparent 60%),
+      radial-gradient(760px 620px at 55% 108%, rgba(253,186,116,.30), transparent 62%),
+      linear-gradient(160deg,#fdf9f1 0%,#f7efe0 46%,#eef4f6 100%);
+    min-height:100vh;
+    overflow-x:clip;
+  }
+  img{display:block;max-width:100%}
+  a{color:var(--deep)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .display{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:1.05;letter-spacing:.01em;font-weight:400}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* ===== Glassmorphism ===== */
+  .glass{
+    background:linear-gradient(135deg, rgba(255,255,255,.66), rgba(255,255,255,.38));
+    -webkit-backdrop-filter:blur(16px) saturate(1.5);
+    backdrop-filter:blur(16px) saturate(1.5);
+    border:1px solid rgba(255,255,255,.75);
+    box-shadow:0 12px 34px rgba(120,84,30,.12), inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  .glass-soft{
+    background:linear-gradient(135deg, rgba(255,255,255,.5), rgba(255,255,255,.28));
+    -webkit-backdrop-filter:blur(12px) saturate(1.4);
+    backdrop-filter:blur(12px) saturate(1.4);
+    border:1px solid rgba(255,255,255,.65);
+    box-shadow:0 8px 24px rgba(120,84,30,.09), inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .glass-chip{
+    background:rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.7);
+  }
+  .glass-nav{
+    background:linear-gradient(180deg, rgba(255,253,248,.82), rgba(255,253,248,.6));
+    -webkit-backdrop-filter:blur(16px) saturate(1.5);
+    backdrop-filter:blur(16px) saturate(1.5);
+    border-bottom:1px solid rgba(255,255,255,.7);
+    box-shadow:0 6px 22px rgba(120,84,30,.08);
+  }
+  .glass-caption{
+    background:rgba(255,255,255,.78);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.85);
+  }
+
+  /* ===== Header ===== */
+  header.site-head{position:sticky;top:0;z-index:50}
+  .head-inner{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+  .brand{font-family:"Anton",sans-serif;font-size:1.05rem;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .brand em{font-style:normal;color:var(--amber)}
+  nav.main-nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+  nav.main-nav a{
+    text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink2);
+    padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;
+    border-radius:10px;white-space:nowrap;
+  }
+  nav.main-nav a:hover{color:var(--ink);background:rgba(255,255,255,.5)}
+  nav.main-nav a.nav-cta{background:var(--ink);color:#fdf9f1}
+  nav.main-nav a.nav-cta:hover{background:var(--deep);color:#fff}
+
+  /* ===== Buttons ===== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:14px;font-weight:800;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .12s ease, background .12s ease, box-shadow .12s ease;text-align:center}
+  .btn:active{transform:scale(.98)}
+  .btn-buy{background:linear-gradient(135deg,var(--amber-hi),var(--amber));color:#fff;box-shadow:0 10px 22px rgba(217,119,6,.32), inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-buy:hover{background:linear-gradient(135deg,var(--amber),var(--deep));color:#fff}
+  .btn-ghost{background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--deep);background:rgba(255,255,255,.7)}
+  .btn-block{width:100%}
+
+  /* ===== Sections ===== */
+  section.block{padding:56px 0}
+  .sec-head{max-width:640px;margin-bottom:28px}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+  .sec-title{font-size:clamp(1.55rem,3.4vw,2.2rem);margin:0 0 8px}
+  .sec-sub{margin:0;color:var(--ink2)}
+  .sec-sub strong{color:var(--ink)}
+
+  /* ===== Hero ===== */
+  .hero{padding:34px 0 18px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch}
+  .hero-copy{border-radius:22px;padding:44px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+  .hero-chip{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;color:var(--deep);font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+  .hero-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
+  .hero h1{font-size:clamp(2.05rem,5.2vw,3.55rem);margin:0}
+  .hero h1 .hl{color:var(--amber)}
+  .hero-sub{font-size:clamp(1rem,2vw,1.15rem);color:var(--ink2);margin:0;max-width:34rem}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .hero-proof{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:.88rem;color:var(--ink2)}
+  .hero-proof span{display:inline-flex;gap:7px;align-items:center}
+  .hero-proof svg{flex:none}
+  .hero-media{position:relative;border-radius:22px;overflow:hidden;min-height:340px;border:1px solid rgba(255,255,255,.7);box-shadow:0 16px 40px rgba(120,84,30,.16);background:#e8ded0}
+  .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .hero-media .glass-caption{position:absolute;left:16px;bottom:14px;z-index:2;color:var(--ink);font-size:.78rem;font-weight:600;padding:7px 11px;border-radius:8px;max-width:calc(100% - 32px)}
+  .hero-price-note{font-size:.85rem;color:var(--ink2);margin:0}
+  .hero-price-note b{color:var(--deep)}
+
+  /* ===== Product cards ===== */
+  .grid-products{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .card{border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .card-media{position:relative;aspect-ratio:16/10;overflow:hidden;flex:none;background:#e8ded0}
+  .card-media img{width:100%;height:100%;object-fit:cover}
+  .badge{position:absolute;top:12px;left:12px;font-weight:800;font-size:.75rem;padding:6px 10px;border-radius:8px;letter-spacing:.02em;z-index:2}
+  .badge-promo{background:linear-gradient(135deg,var(--amber-hi),var(--amber));color:#fff;box-shadow:0 8px 18px rgba(217,119,6,.35)}
+  .badge-new{color:var(--deep)}
+  .card-body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .card-body h3{font-size:1.45rem;margin:0}
+  .card-tag{margin:0;color:var(--ink2);font-size:.97rem}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{color:var(--ink2);font-size:.78rem;font-weight:600;padding:5px 10px;border-radius:999px}
+  .price-row{display:flex;align-items:baseline;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+  .price{font-size:1.7rem;font-weight:800;letter-spacing:-.01em}
+  .price-old{color:var(--ink2);text-decoration:line-through;font-weight:600}
+  .price-per{font-size:.8rem;color:var(--ink2)}
+  .save-note{font-size:.82rem;color:var(--deep);font-weight:700;margin:0}
+  .card-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .card-actions .btn{flex:1;min-width:140px}
+
+  /* ===== Social proof / trust ===== */
+  .proof-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+  .creator-note{border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+  .creator-note blockquote{margin:0;font-size:1.08rem;line-height:1.65}
+  .creator-note blockquote strong{color:var(--deep)}
+  .creator-sign{display:flex;align-items:center;gap:12px}
+  .creator-ava{width:46px;height:46px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--amber-hi),var(--deep));color:#fff;font-family:"Anton",sans-serif;display:flex;align-items:center;justify-content:center;font-size:1.05rem;box-shadow:0 8px 18px rgba(217,119,6,.3)}
+  .creator-sign b{display:block;line-height:1.25}
+  .creator-sign small{color:var(--ink2)}
+  .trust-list{display:grid;gap:12px}
+  .trust-item{border-radius:14px;padding:16px 18px;display:flex;gap:13px;align-items:flex-start}
+  .trust-item .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--amber-soft);border:1px solid rgba(255,255,255,.7);color:var(--amber);display:flex;align-items:center;justify-content:center}
+  .trust-item b{display:block;margin-bottom:2px}
+  .trust-item p{margin:0;color:var(--ink2);font-size:.92rem}
+
+  /* ===== Steps ===== */
+  .grid-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .step{border-radius:16px;padding:20px}
+  .step .num{font-family:"Anton",sans-serif;font-size:1.6rem;color:var(--amber);display:block;margin-bottom:8px}
+  .step h3{margin:0 0 6px;font-size:1.02rem}
+  .step p{margin:0;color:var(--ink2);font-size:.92rem}
+
+  /* ===== Features ===== */
+  .grid-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feat{border-radius:16px;padding:22px}
+  .feat .ic{width:44px;height:44px;border-radius:12px;background:var(--amber-soft);border:1px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;margin-bottom:12px;color:var(--amber)}
+  .feat h3{margin:0 0 6px;font-size:1.05rem}
+  .feat p{margin:0;color:var(--ink2);font-size:.93rem}
+
+  /* ===== FAQ ===== */
+  .faq-wrap{max-width:780px}
+  details.faq{border-radius:12px;margin-bottom:10px;overflow:hidden}
+  details.faq summary{list-style:none;cursor:pointer;font-weight:700;padding:16px 18px;min-height:52px;display:flex;align-items:center;gap:10px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--amber);font-weight:800;line-height:1;flex:none}
+  details.faq[open ] summary::after{content:"–"}
+  details.faq .faq-body{padding:0 18px 16px;color:var(--ink2);font-size:.95rem}
+  details.faq .faq-body p{margin:0}
+
+  /* ===== Views ===== */
+  .view{display:none}
+  .view.active{display:block}
+
+  /* ===== Detail page ===== */
+  .crumbs{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--ink2);padding:20px 0 4px;flex-wrap:wrap}
+  .crumbs a.back{font-weight:700;text-decoration:none;color:var(--deep);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 4px}
+  .detail-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;padding:14px 0 10px;align-items:start}
+  .detail-media{border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.7);box-shadow:0 16px 40px rgba(120,84,30,.16);background:#e8ded0}
+  .detail-media img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .detail-info h1{font-size:clamp(1.9rem,4.4vw,2.7rem);margin:8px 0 10px}
+  .detail-tag{font-size:1.06rem;color:var(--ink2);margin:0 0 18px}
+  .buy-box{border-radius:var(--radius);padding:20px;margin-top:18px}
+  .buy-box .price{font-size:2rem}
+  .buy-note{font-size:.8rem;color:var(--ink2);margin-top:4px}
+  .buy-perks{margin:12px 0 0;padding:0;list-style:none;font-size:.88rem;color:var(--ink2);display:grid;gap:7px}
+  .buy-perks li{display:flex;gap:8px;align-items:flex-start}
+  .buy-perks svg{flex:none;margin-top:3px;color:var(--amber)}
+  .detail-body{max-width:780px;padding-bottom:8px}
+  .detail-body h2{font-size:1.35rem;margin:34px 0 10px}
+  .detail-body p{color:var(--ink2);margin:0 0 12px}
+  .detail-body p strong{color:var(--ink)}
+  .pack-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .pack-list li{border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .pack-list .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--amber-soft);border:1px solid rgba(255,255,255,.7);color:var(--amber);display:flex;align-items:center;justify-content:center}
+  .pack-list b{display:block}
+  .pack-list span{color:var(--ink2);font-size:.92rem}
+  ol.howto{counter-reset:how;margin:0;padding:0;list-style:none}
+  ol.howto li{counter-increment:how;display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed #d9cbb4}
+  ol.howto li:last-child{border-bottom:0}
+  ol.howto li::before{content:counter(how);flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--amber-hi),var(--amber));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.92rem;margin-top:2px;box-shadow:0 6px 14px rgba(217,119,6,.3)}
+  ol.howto b{display:block}
+  ol.howto span{color:var(--ink2);font-size:.94rem}
+  .gloss-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gloss-grid>div{border-radius:12px;padding:14px 16px}
+  .gloss-grid b{display:block;margin-bottom:3px}
+  .gloss-grid span{color:var(--ink2);font-size:.9rem}
+  .detail-cta{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+  .related-head{margin:40px 0 18px}
+  .related-head h2{font-size:1.4rem;margin:0}
+  .spacer{height:48px}
+
+  /* ===== Buy bar (mobile, detail) ===== */
+  #buybar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:14px}
+  #buybar.show{display:flex}
+  #buybar .bb-info{line-height:1.2}
+  #buybar .bb-info small{display:block;color:var(--ink2)}
+  #buybar .bb-info b{font-size:1.15rem}
+  #buybar .btn{flex:1}
+
+  /* ===== Footer ===== */
+  footer.site-foot{margin-top:16px;padding:44px 0 36px}
+  .foot-card{border-radius:22px;padding:32px 36px}
+  .foot-grid{display:flex;gap:34px;flex-wrap:wrap;justify-content:space-between}
+  .foot-brand{max-width:340px}
+  .foot-brand .fb-name{font-family:"Anton",sans-serif;font-size:1.2rem;text-transform:uppercase;letter-spacing:.03em}
+  .foot-brand p{margin:10px 0 0;color:var(--ink2)}
+  .foot-col{display:flex;flex-direction:column;gap:6px}
+  .foot-col strong{color:var(--ink)}
+  .foot-col a{color:var(--ink2);font-weight:600;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+  .foot-col a:hover{color:var(--deep)}
+  .foot-small{display:block;margin-top:26px;color:var(--ink3);font-size:.8rem}
+
+  /* ===== Responsive ===== */
+  @media (min-width:1024px){
+    .detail-media{position:sticky;top:84px}
+    .detail-media img{aspect-ratio:4/4.35}
+  }
+  @media (max-width:1023px){
+    .grid-steps{grid-template-columns:1fr 1fr}
+    .grid-feats{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-copy{padding:28px 24px}
+    .hero-media{min-height:0;aspect-ratio:16/10}
+    .proof-grid{grid-template-columns:1fr}
+    .detail-grid{grid-template-columns:1fr;gap:22px}
+  }
+  @media (max-width:720px){
+    body.has-buybar{padding-bottom:86px}
+    section.block{padding:40px 0}
+    .head-inner{padding:6px 0 10px}
+    nav.main-nav{margin-left:0;width:100%;justify-content:space-between;flex-wrap:nowrap}
+    nav.main-nav a{font-size:.84rem;padding:8px 6px}
+    .foot-card{padding:26px 22px}
+  }
+  @media (max-width:640px){
+    .grid-products{grid-template-columns:1fr}
+    .grid-feats{grid-template-columns:1fr}
+    .gloss-grid{grid-template-columns:1fr}
+    .card-actions .btn{min-width:0}
+  }
+  @media (max-width:460px){
+    .grid-steps{grid-template-columns:1fr}
+    .hero-cta .btn{flex:1}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head glass-nav">
+  <div class="wrap">
+    <div class="head-inner">
+      <a class="brand" href="#/">Aitheria <em>Digital</em></a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#/">Beranda</a>
+        <a href="#/#produk">Produk</a>
+        <a href="#/#cara-beli">Cara Beli</a>
+        <a href="#/#faq">FAQ</a>
+        <a class="nav-cta" href="https://lynk.id/muhjamilz" target="_blank" rel="noopener">Toko di lynk.id</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HALAMAN UTAMA ============ -->
+<main id="view-home" class="view active">
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy glass">
+          <span class="hero-chip glass-chip"><span class="dot"></span> Produk Digital — Prompt, Tools &amp; Akses Aplikasi</span>
+          <h1 class="display">Prompt-nya biar kami yang mikirin. <span class="hl">Kamu tinggal generate.</span></h1>
+          <p class="hero-sub">Bikin gambar &amp; video AI yang kelihatan nyata dan nggak berubah-ubah di tengah jalan — badai epik sampai POV ketinggian yang bikin keringat dingin. Nggak perlu coba-coba prompt belasan kali. Sekali bayar, langsung bisa dipakai, tanpa langganan.</p>
+          <div class="hero-cta">
+            <a class="btn btn-buy" href="#/#produk">Lihat Produk</a>
+            <a class="btn btn-ghost" href="#/#cara-beli">Cara Belinya Gimana?</a>
+          </div>
+          <p class="hero-price-note">Mulai <b>Rp20.000</b> aja — sekali bayar, bukan langganan bulanan.</p>
+          <div class="hero-proof">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> Bayar aman via lynk.id</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> QRIS, e-wallet &amp; transfer bank</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> Akses langsung dibuka setelah bayar</span>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="assets/badai.jpg" alt="Petani di pematang sawah saat badai petir — contoh hasil visual dari Studio Prompt Badai" />
+          <span class="glass-caption">Contoh nuansa hasil: badai petir di sawah, realistis kayak foto HP beneran.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="produk" style="scroll-margin-top:84px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Etalase</p>
+        <h2 class="sec-title display">Semua Produk</h2>
+        <p class="sec-sub">Baru dua, tapi dua-duanya siap pakai dari hari pertama. Klik <strong>Lihat Detail</strong> buat baca isi paket &amp; cara pakainya dulu. Udah sreg? Tombol <strong>Beli</strong> langsung ngarah ke halaman pembayaran resmi di lynk.id.</p>
+      </div>
+      <div class="grid-products" id="product-grid"><!-- di-render dari data produk di script --></div>
+    </div>
+  </section>
+
+  <section class="block" id="tentang" style="scroll-margin-top:84px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Langsung Dari Kreatornya</p>
+        <h2 class="sec-title display">Belanja Di Sini, Tenang Aja</h2>
+      </div>
+      <div class="proof-grid">
+        <div class="creator-note glass">
+          <blockquote>“Tools di toko ini gue susun pakai bahasa biasa dan langkah yang jelas, biar orang awam pun langsung bisa pakai — nggak perlu jago istilah teknis. <strong>Hasilnya yang penting: video AI yang kelihatan nyata dan konsisten.</strong> Kalau pas pakai ada yang bingung, sapa aja gue lewat Instagram, yang jawab orangnya langsung.”</blockquote>
+          <div class="creator-sign">
+            <span class="creator-ava" aria-hidden="true">M</span>
+            <div><b>Muhjamilz</b><small>Kreator &amp; penjual — <a href="https://www.instagram.com/muhjamilz" target="_blank" rel="noopener">@muhjamilz</a></small></div>
+          </div>
+        </div>
+        <div class="trust-list">
+          <div class="trust-item glass-soft">
+            <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div><b>Pembayaran resmi &amp; aman</b><p>Semua transaksi lewat lynk.id — bisa QRIS, e-wallet, atau transfer bank / virtual account. Nggak ada transfer manual ke rekening pribadi.</p></div>
+          </div>
+          <div class="trust-item glass-soft">
+            <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+            <div><b>Link akses khusus tiap pembeli</b><p>Link aksesmu beda dari pembeli lain dan nggak bisa dipakai orang lain. Yang nggak beli, nggak bisa buka.</p></div>
+          </div>
+          <div class="trust-item glass-soft">
+            <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <div><b>Sekali bayar, pakai terus</b><p>Bukan langganan — nggak ada tagihan bulanan yang diam-diam motong saldo. Bayar sekali, aksesnya jadi milikmu.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="cara-beli" style="scroll-margin-top:84px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Gampang Kok</p>
+        <h2 class="sec-title display">Cara Beli</h2>
+        <p class="sec-sub">Dari klik sampai aplikasi kebuka di browsermu, prosesnya cuma empat langkah.</p>
+      </div>
+      <div class="grid-steps">
+        <div class="step glass-soft"><span class="num">01</span><h3>Pilih produk</h3><p>Baca detailnya di halaman ini sampai yakin. Nggak usah buru-buru.</p></div>
+        <div class="step glass-soft"><span class="num">02</span><h3>Klik tombol Beli</h3><p>Kamu diarahkan ke halaman produk yang sama di lynk.id — di situlah pembayaran resminya.</p></div>
+        <div class="step glass-soft"><span class="num">03</span><h3>Bayar sesukamu</h3><p>Bisa QRIS, e-wallet, atau transfer bank / virtual account. Sekali bayar, bukan langganan.</p></div>
+        <div class="step glass-soft"><span class="num">04</span><h3>Akses langsung dibuka</h3><p>Setelah pembayaran beres, akses ke halaman web aplikasinya langsung dibuka dari lynk.id. Tinggal buka &amp; pakai.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Kenapa Di Sini</p>
+        <h2 class="sec-title display">Dibikin Buat Kreator, Bukan Buat Ribet</h2>
+      </div>
+      <div class="grid-feats">
+        <div class="feat glass">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+          <h3>Langsung pakai, nol mikir prompt</h3>
+          <p>Prompt gambar &amp; videonya udah diracik dan diuji. Kamu tinggal pilih adegan, salin, tempel — hasilnya keluar.</p>
+        </div>
+        <div class="feat glass">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div>
+          <h3>Anti-drift, hasil lebih stabil</h3>
+          <p>Drift itu penyakit video AI: adegan berubah sendiri di tengah jalan. Racikan prompt kami mengunci frame awal biar bentuk &amp; posisi nggak lari-lari.</p>
+        </div>
+        <div class="feat glass">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></div>
+          <h3>Ada panduan + tutorialnya</h3>
+          <p>Tiap produk dilengkapi panduan visual dan video tutorial langkah demi langkah di Google Flow — versi HP, sesuai tampilan aslinya.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq" style="scroll-margin-top:84px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Sering Ditanyakan</p>
+        <h2 class="sec-title display">FAQ</h2>
+      </div>
+      <div class="faq-wrap">
+        <details class="faq glass-soft"><summary>Bayarnya lewat mana?</summary><div class="faq-body"><p>Semua pembayaran lewat lynk.id — platform jualan produk digital. Tombol Beli di halaman ini akan membawamu ke halaman produk resmi di sana. Bisa QRIS, e-wallet, dan transfer bank / virtual account.</p></div></details>
+        <details class="faq glass-soft"><summary>Setelah bayar, saya dapat apa?</summary><div class="faq-body"><p>Link akses khusus ke halaman web aplikasi tools-nya — dibuka langsung di browser, tanpa unduh &amp; tanpa install — plus panduan dan video tutorial cara pakainya. Isi persisnya ada di halaman detail tiap produk.</p></div></details>
+        <details class="faq glass-soft"><summary>Perlu aplikasi atau langganan tambahan?</summary><div class="faq-body"><p>Nggak. Tools-nya adalah halaman web yang cukup dibuka di browser. Buat generate gambar &amp; videonya kamu pakai Google Flow — panduan &amp; video tutorial di dalam paket ngajarin caranya langkah demi langkah.</p></div></details>
+        <details class="faq glass-soft"><summary>Ini sekali bayar atau langganan?</summary><div class="faq-body"><p>Sekali bayar. Akses aplikasinya jadi milikmu dan bisa dipakai terus, nggak ada tagihan bulanan.</p></div></details>
+        <details class="faq glass-soft"><summary>Bisa dipakai di HP?</summary><div class="faq-body"><p>Bisa banget. Tools dan tutorialnya memang disusun buat alur kerja di HP — dari buka aplikasi sampai generate di Flow, semua dari HP.</p></div></details>
+        <details class="faq glass-soft"><summary>Kalau bingung pas pakai, tanya ke mana?</summary><div class="faq-body"><p>Sapa aja lewat Instagram <a href="https://www.instagram.com/muhjamilz" target="_blank" rel="noopener"><strong>@muhjamilz</strong></a> — yang jawab orangnya langsung, bukan bot.</p></div></details>
+        <details class="faq glass-soft"><summary>Produk baru bakal ditambah?</summary><div class="faq-body"><p>Iya — toko ini memang disiapkan buat nambah produk terus: prompt, tools, dan akses aplikasi baru akan muncul di etalase halaman ini. Pantau aja halaman ini atau Instagram <a href="https://www.instagram.com/muhjamilz" target="_blank" rel="noopener"><strong>@muhjamilz</strong></a>.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ SUB-HALAMAN DETAIL PRODUK ============ -->
+<main id="view-detail" class="view">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="#/" class="back">← Kembali ke Beranda</a>
+      <span aria-hidden="true">/</span><span>Produk</span>
+      <span aria-hidden="true">/</span><span id="crumb-name">Detail Produk</span>
+    </nav>
+    <div id="detail-content"><!-- di-render dari data produk di script --></div>
+    <div class="related-head">
+      <h2 class="display">Lihat Juga Produk Lain</h2>
+    </div>
+    <div class="grid-products" id="related-grid"></div>
+    <div class="spacer"></div>
+  </div>
+</main>
+
+<div class="glass-nav" id="buybar">
+  <div class="bb-info"><small id="buybar-name">Produk</small><b id="buybar-price">Rp0</b></div>
+  <a class="btn btn-buy" id="buybar-btn" href="#" target="_blank" rel="noopener">Beli Sekarang</a>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-card glass">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <div class="fb-name">Aitheria Digital</div>
+          <p>Produk digital — prompt, tools &amp; akses aplikasi buat kreator video AI. Halaman ini etalasenya; pembayaran &amp; akses produk resmi lewat lynk.id.</p>
+        </div>
+        <div class="foot-col">
+          <strong>Jelajahi</strong>
+          <a href="#/">Beranda</a>
+          <a href="#/#produk">Semua Produk</a>
+          <a href="#/#cara-beli">Cara Beli</a>
+          <a href="#/#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <strong>Toko &amp; Sosial</strong>
+          <a href="https://lynk.id/muhjamilz" target="_blank" rel="noopener">lynk.id/muhjamilz</a>
+          <a href="https://www.instagram.com/muhjamilz" target="_blank" rel="noopener">Instagram @muhjamilz</a>
+        </div>
+      </div>
+      <small class="foot-small">© 2026 Aitheria Digital. Harga &amp; ketersediaan mengikuti halaman produk di lynk.id.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   DATA PRODUK — produk baru tinggal tambah 1 objek di array ini.
+   Otomatis muncul di etalase beranda + dapat sub-halaman detail
+   sendiri di alamat  #/produk/<slug>
+   ================================================================ */
+var PRODUCTS = [
+  {
+    slug: "studio-prompt-badai",
+    name: "Studio Prompt Badai",
+    tagline: "Video badai yang kelihatan kayak rekaman beneran — awan hitam, petir nyambar, hujan miring — tanpa ngarang prompt dari nol dan tanpa coba-coba berkali-kali.",
+    badge: "Promo",
+    img: "assets/badai.jpg",
+    imgAlt: "Petani di pematang sawah saat badai petir — contoh nuansa hasil Studio Prompt Badai",
+    price: "Rp20.000",
+    priceOld: "Rp99.000",
+    saveNote: "Lagi promo — hemat Rp79.000 dari harga normal.",
+    buyUrl: "https://lynk.id/muhjamilz/4lr424je61mz",
+    chips: ["Mode Badai", "Mode Pemandangan", "Mode ASMR", "Prompt Gambar + Video", "Anti-Drift"],
+    about: [
+      "Pernah pengin bikin video badai yang kelihatan nyata — awan hitam, petir nyambar, hujan miring kena angin — tapi prompt yang kamu tulis hasilnya malah kayak kartun? <strong>Studio Prompt Badai</strong> dibuat buat masalah itu. Kamu tinggal pilih adegannya, atur sedikit, lalu salin prompt yang udah jadi. Nggak perlu hafal istilah teknis, nggak perlu coba-coba belasan kali sampai kredit habis.",
+      "Di dalamnya ada <strong>tiga mode</strong>: <strong>Badai</strong> buat adegan cuaca ekstrem yang dramatis, <strong>Pemandangan</strong> buat suasana alam yang adem dan enak dilihat, dan <strong>ASMR</strong> buat konten suara-suasanan yang bikin telinga nyaman. Setiap mode menghasilkan dua prompt sekaligus: satu buat <strong>gambar</strong>, satu buat <strong>video</strong> — jadi alur kerjamu rapi dari foto pertama sampai jadi klip bergerak.",
+      "Prompt videonya juga udah pakai racikan <strong>anti-drift</strong>: gambar pertamamu dikunci jadi patokan, gerakannya dibuat pelan dan kecil, jadi bentuk bangunan, pohon, dan orang nggak berubah-ubah sendiri di tengah video. Hasilnya jauh lebih stabil dibanding prompt asal tulis — dan itu yang bikin videomu kelihatan mahal."
+    ],
+    pack: [
+      { t: "Akses halaman web aplikasi Studio Prompt Badai", d: "Aplikasinya berupa halaman web yang dibuka langsung di browser HP atau laptop — tanpa unduh, tanpa install. Pilih mode & adegan, prompt langsung jadi." },
+      { t: "Panduan lengkap", d: "Penjelasan bergambar dari awal sampai bisa, termasuk contoh hasil dan cara bacanya." },
+      { t: "Video tutorial generate di Google Flow", d: "Ditonton langkah demi langkah sesuai tampilan Flow asli di HP: bikin gambar dulu, lanjut bikin video dari gambar itu." }
+    ],
+    howto: [
+      { t: "Buka halaman web aplikasinya", d: "Klik link akses khususmu, aplikasinya langsung jalan di browser. Nggak pakai install, nggak pakai unduh." },
+      { t: "Pilih mode & atur adegan", d: "Mau Badai, Pemandangan, atau ASMR — atur suasana sesuai seleramu." },
+      { t: "Salin Prompt Gambar, generate di Flow", d: "Tempel di Google Flow, gambar pertamamu jadi." },
+      { t: "Salin Prompt Video, pakai gambar tadi", d: "Di Flow pilih mode Video, masukkan gambar hasil langkah 3 sebagai gambar awal." },
+      { t: "Atur 9:16 & 8 detik, lalu generate", d: "Selesai — videomu jadi dengan adegan yang tetap konsisten dari awal sampai akhir." }
+    ],
+    gloss: [
+      { t: "Prompt", d: "Kalimat perintah yang kamu kasih ke AI buat menggambarkan gambar/video yang kamu mau." },
+      { t: "Drift", d: "Penyakit video AI: bentuk atau posisi benda berubah sendiri di tengah video. Racikan anti-drift di produk ini menekannya." },
+      { t: "Google Flow", d: "Alat dari Google buat bikin gambar & video AI — tempat kamu menempel prompt dari tools ini." },
+      { t: "ASMR", d: "Konten suara-suasanan (hujan, angin, alam) yang pelan dan menenangkan buat didengar." }
+    ],
+    faq: [
+      { q: "Bedanya sama nulis prompt sendiri?", a: "Prompt di sini udah diracik & diuji: ada kunci frame awal, arah gerakan, sampai daftar hal yang harus dihindari AI. Nulis sendiri dari nol biasanya butuh banyak percobaan buat dapat hasil yang stabil." },
+      { q: "Harus pakai laptop?", a: "Nggak. Semua alurnya — buka aplikasi sampai generate di Flow — bisa dari HP, dan tutorialnya memang dibuat dari tampilan HP." }
+    ]
+  },
+  {
+    slug: "sky-ladder-studio",
+    name: "Sky Ladder Studio",
+    tagline: "Video POV manjat di ketinggian yang bikin penonton ikut nahan napas — realistis kayak rekaman HP beneran, tinggal pilih preset, nggak perlu racik dari nol.",
+    badge: "Produk Baru",
+    img: "assets/sky.webp",
+    imgAlt: "POV kaki di tangga besi vertikal yang hilang ke kabut di tebing tinggi — contoh nuansa hasil Sky Ladder Studio",
+    price: "Rp23.000",
+    priceOld: "",
+    saveNote: "",
+    buyUrl: "https://lynk.id/muhjamilz/1lmynl9nwgge",
+    chips: ["34 Preset (Dropdown)", "9 Kategori Rute", "28 Aksi", "POV Realistis", "Anti-Drift"],
+    about: [
+      "Video POV orang manjat di ketinggian itu nagih banget ditonton — kaki di anak tangga besi yang hilang ke kabut, tangan cengkeram batang pohon basah pas hujan, jurang jauh di bawah. Masalahnya, nyuruh AI bikin yang kayak gitu susah: hasilnya sering ngayal, orangnya tiba-tiba berubah, kameranya muter nggak jelas. <strong>Sky Ladder Studio</strong> ngeracik prompt-nya buatmu sampai beres — kamu tinggal fokus bikin kontennya.",
+      "Kamu tinggal pilih dari <strong>34 preset siap pakai</strong> dalam satu dropdown rapi — dikelompokkan jadi Signature, Tangga & Jembatan, Via Ferrata & Tangga Besi, Climbing Batu, Gunung & Alam, dan Urban Ekstrem. Preset andalannya antara lain <strong>tangga langit berkabut</strong> dan <strong>manjat pohon tinggi pas hujan</strong>. Kalau mau racik sendiri juga bisa: ada <strong>9 kategori rute</strong> dan <strong>28 aksi</strong> yang bisa dikombinasikan sesukamu, termasuk climbing batu — free solo, sport, trad crack, sampai deep-water solo.",
+      "Semua prompt videonya pakai sistem <strong>anti-drift</strong>: gambar awal dikunci, gerakan dibuat satu arah dan pelan, anatomi tangan-kaki dijaga tetap nempel di pegangan. Jadi pendaki di depanmu nggak tiba-tiba membesar atau muncul orang baru entah dari mana — masalah yang paling sering ngerusak video POV AI."
+    ],
+    pack: [
+      { t: "Akses halaman web aplikasi Sky Ladder Studio", d: "Aplikasinya berupa halaman web yang dibuka langsung di browser HP atau laptop — tanpa unduh, tanpa install. Pilih preset atau racik rute + aksi, prompt langsung jadi." },
+      { t: "Panduan lengkap", d: "Penjelasan bergambar: cara pakai aplikasi, arti tiap kategori, dan tips biar hasil videonya makin realistis." },
+      { t: "Video tutorial generate di Google Flow", d: "Ditonton langkah demi langkah sesuai tampilan Flow asli di HP: dari prompt gambar sampai video POV 9:16 berdurasi 8 detik." }
+    ],
+    howto: [
+      { t: "Buka halaman web aplikasinya", d: "Klik link akses khususmu, aplikasinya langsung jalan di browser HP atau laptop." },
+      { t: "Pilih preset dari dropdown", d: "Atau racik sendiri: pilih kategori rute + aksi yang kamu mau." },
+      { t: "Salin Prompt Gambar, generate di Flow", d: "Gambar pertama ini yang jadi patokan seluruh videomu, jadi pastikan udah sreg." },
+      { t: "Salin Prompt Video, pakai gambar tadi", d: "Di Flow pilih mode Video, masukkan gambar hasil langkah 3 sebagai gambar awal." },
+      { t: "Atur 9:16 & 8 detik, lalu generate", d: "Videomu jadi: satu gerakan pelan yang konsisten, vertigonya tetap kerasa." }
+    ],
+    gloss: [
+      { t: "POV", d: "Point of view — kamera seolah jadi mata orangnya, jadi penonton ngerasa ikut manjat beneran." },
+      { t: "Preset", d: "Paket adegan yang udah jadi dan tinggal pilih, nggak perlu atur satu-satu dari awal." },
+      { t: "Via ferrata", d: "Jalur manjat tebing yang dipasangi tangga & kabel besi pengaman — sumber adegan tangga vertikal di produk ini." },
+      { t: "Drift", d: "Penyakit video AI: adegan berubah sendiri di tengah jalan. Sistem anti-drift di sini mengunci frame awal biar nggak kejadian." }
+    ],
+    faq: [
+      { q: "Saya nggak pernah manjat, bisa pakai?", a: "Bisa banget — justru itu gunanya preset. Kamu nggak perlu tahu istilah climbing; pilih adegan yang kelihatan seru, salin prompt-nya, generate. Istilah teknisnya dijelasin di panduan pakai bahasa biasa." },
+      { q: "Hasilnya beneran kayak rekaman HP?", a: "Prompt-nya memang diracik ke arah itu: tekstur mentah, tetes air di lensa, framing agak miring ala rekaman spontan — bukan gaya sinematik yang terlalu rapi." }
+    ]
+  }
+];
+
+var ICON_CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>';
+var ICON_WEB = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>';
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function chipHTML(c){ return '<span class="chip glass-chip">' + esc(c) + '</span>'; }
+
+function cardHTML(p){
+  var old = p.priceOld ? '<span class="price-old">' + esc(p.priceOld) + '</span>' : '';
+  var save = p.saveNote ? '<p class="save-note">' + esc(p.saveNote) + '</p>' : '';
+  var chips = p.chips.map(chipHTML).join('');
+  var badgeCls = p.badge === 'Produk Baru' ? 'badge badge-new glass-caption' : 'badge badge-promo';
+  return '<article class="card glass">' +
+    '<div class="card-media">' +
+      '<img src="' + p.img + '" alt="' + esc(p.imgAlt) + '" loading="lazy" />' +
+      '<span class="' + badgeCls + '">' + esc(p.badge) + '</span>' +
+    '</div>' +
+    '<div class="card-body">' +
+      '<h3 class="display">' + esc(p.name) + '</h3>' +
+      '<p class="card-tag">' + esc(p.tagline) + '</p>' +
+      '<div class="chips">' + chips + '</div>' +
+      '<div class="price-row"><span class="price">' + esc(p.price) + '</span>' + old + '<span class="price-per">sekali bayar</span></div>' +
+      save +
+      '<div class="card-actions">' +
+        '<a class="btn btn-ghost" href="#/produk/' + p.slug + '">Lihat Detail</a>' +
+        '<a class="btn btn-buy" href="' + p.buyUrl + '" target="_blank" rel="noopener">Beli Sekarang</a>' +
+      '</div>' +
+    '</div></article>';
+}
+
+function detailHTML(p){
+  var old = p.priceOld ? '<span class="price-old">' + esc(p.priceOld) + '</span>' : '';
+  var save = p.saveNote ? '<p class="save-note">' + esc(p.saveNote) + ' Harga ngikutin halaman resmi di lynk.id dan bisa berubah sewaktu-waktu.</p>' : '';
+  var chips = p.chips.map(chipHTML).join('');
+  var about = p.about.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+  var pack = p.pack.map(function(it){
+    return '<li class="glass-soft"><span class="ic">' + ICON_WEB + '</span><div><b>' + esc(it.t) + '</b><span>' + esc(it.d) + '</span></div></li>';
+  }).join('');
+  var howto = p.howto.map(function(s){
+    return '<li><div><b>' + esc(s.t) + '</b><span>' + esc(s.d) + '</span></div></li>';
+  }).join('');
+  var gloss = p.gloss.map(function(g){
+    return '<div class="glass-soft"><b>' + esc(g.t) + '</b><span>' + esc(g.d) + '</span></div>';
+  }).join('');
+  var faq = p.faq.map(function(f){
+    return '<details class="faq glass-soft"><summary>' + esc(f.q) + '</summary><div class="faq-body"><p>' + esc(f.a) + '</p></div></details>';
+  }).join('');
+  return '<div class="detail-grid">' +
+    '<div class="detail-media">' +
+      '<img src="' + p.img + '" alt="' + esc(p.imgAlt) + '" />' +
+    '</div>' +
+    '<div class="detail-info">' +
+      '<span class="badge badge-promo" style="position:static;display:inline-block">' + esc(p.badge) + '</span>' +
+      '<h1 class="display">' + esc(p.name) + '</h1>' +
+      '<p class="detail-tag">' + esc(p.tagline) + '</p>' +
+      '<div class="chips">' + chips + '</div>' +
+      '<div class="buy-box glass">' +
+        '<div class="price-row" style="margin-top:0;padding-top:0"><span class="price">' + esc(p.price) + '</span>' + old + '</div>' +
+        save +
+        '<p class="buy-note">Sekali bayar — bukan langganan. Pembayaran resmi lewat lynk.id, akses aplikasinya dibuka setelah pembayaran beres.</p>' +
+        '<a class="btn btn-buy btn-block" style="margin-top:12px" href="' + p.buyUrl + '" target="_blank" rel="noopener">Beli Sekarang di lynk.id</a>' +
+        '<ul class="buy-perks">' +
+          '<li>' + ICON_CHECK + ' Link akses khusus untukmu — berbeda tiap pembeli, tidak bisa dipakai orang lain</li>' +
+          '<li>' + ICON_CHECK + ' Aplikasi langsung kebuka di browser setelah pembayaran beres — tanpa unduh, tanpa install</li>' +
+          '<li>' + ICON_CHECK + ' Bisa QRIS, e-wallet, &amp; transfer bank</li>' +
+          '<li>' + ICON_CHECK + ' Jalan di browser HP &amp; laptop</li>' +
+        '</ul>' +
+      '</div>' +
+    '</div></div>' +
+    '<div class="detail-body">' +
+      '<h2 class="display">Tentang Produk Ini</h2>' + about +
+      '<h2 class="display">Isi Paket</h2><ul class="pack-list">' + pack + '</ul>' +
+      '<p style="margin-top:12px">Semuanya kamu terima sebagai <strong>akses</strong> setelah bayar di lynk.id: halaman web aplikasinya langsung bisa dibuka, panduannya tinggal dibaca, video tutorialnya tinggal ditonton.</p>' +
+      '<h2 class="display">Cara Pakai Singkat</h2><ol class="howto">' + howto + '</ol>' +
+      '<h2 class="display">Istilah, Dijelasin Gampang</h2><div class="gloss-grid">' + gloss + '</div>' +
+      '<h2 class="display">Yang Sering Ditanyakan</h2>' + faq +
+      '<div class="detail-cta">' +
+        '<a class="btn btn-buy" href="' + p.buyUrl + '" target="_blank" rel="noopener">Beli ' + esc(p.name) + ' — ' + esc(p.price) + '</a>' +
+        '<a class="btn btn-ghost" href="#/">← Balik ke Beranda</a>' +
+      '</div>' +
+    '</div>';
+}
+
+function findProduct(slug){
+  for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].slug === slug) return PRODUCTS[i];
+  return null;
+}
+
+function renderGrids(currentSlug){
+  document.getElementById('product-grid').innerHTML = PRODUCTS.map(cardHTML).join('');
+  var others = PRODUCTS.filter(function(p){ return p.slug !== currentSlug; });
+  document.getElementById('related-grid').innerHTML = others.map(cardHTML).join('');
+}
+renderGrids(null);
+
+var viewHome = document.getElementById('view-home');
+var viewDetail = document.getElementById('view-detail');
+var buybar = document.getElementById('buybar');
+
+function showHome(anchor){
+  viewDetail.classList.remove('active');
+  viewHome.classList.add('active');
+  buybar.classList.remove('show');
+  document.body.classList.remove('has-buybar');
+  document.title = 'Aitheria Digital — Prompt, Tools & Akses Aplikasi';
+  if (anchor) {
+    var el = document.getElementById(anchor);
+    if (el) { setTimeout(function(){ el.scrollIntoView(); }, 30); return; }
+  }
+  window.scrollTo(0, 0);
+}
+
+function showDetail(p){
+  document.getElementById('crumb-name').textContent = p.name;
+  document.getElementById('detail-content').innerHTML = detailHTML(p);
+  renderGrids(p.slug);
+  viewHome.classList.remove('active');
+  viewDetail.classList.add('active');
+  document.title = p.name + ' — Aitheria Digital';
+  document.getElementById('buybar-name').textContent = p.name;
+  document.getElementById('buybar-price').textContent = p.price;
+  document.getElementById('buybar-btn').href = p.buyUrl;
+  if (window.innerWidth <= 720) { buybar.classList.add('show'); document.body.classList.add('has-buybar'); }
+  window.scrollTo(0, 0);
+}
+
+function route(){
+  var h = location.hash || '#/';
+  var m = h.match(/^#\/produk\/([a-z0-9-]+)/);
+  if (m) {
+    var p = findProduct(m[1]);
+    if (p) { showDetail(p); return; }
+  }
+  var a = h.match(/^#\/#(.+)/);
+  showHome(a ? a[1] : null);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
