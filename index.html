@@ -230,6 +230,7 @@
   .sample-shot img{width:520px;max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(120,84,30,.16);background:#111}
   .sample-shot figcaption{margin-top:7px;font-size:.8rem;color:var(--ink3)}
   .sample-video{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(120,84,30,.16);background:#111;display:block;margin:4px 0 8px}
+  .sample-flow{max-width:360px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:4px 0 8px;background:var(--amber-soft)}
   .tutorial-video{max-width:360px;margin:4px 0 8px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 24px rgba(120,84,30,.16);background:#111}
   .tutorial-video iframe{width:100%;height:100%;border:0;display:block}
   .gloss-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -565,7 +566,11 @@ var PRODUCTS = [
     saveNote: "",
     buyUrl: "https://lynk.id/muhjamilz/1lmynl9nwgge",
     tutorialVideo: "zGTr1DfOqEw",
-    samples: [{ video: "https://drive.google.com/uc?export=download&id=1MpD38-pBJDQRY5qVb5hC6ArNH19-sgm9", cap: "Contoh video POV ketinggian yang dibikin pakai Sky Ladder Studio — 18 detik, tanpa suara." }],
+    samples: [
+      { video: "https://drive.google.com/uc?export=download&id=1MpD38-pBJDQRY5qVb5hC6ArNH19-sgm9", cap: "Contoh video POV ketinggian yang dibikin pakai Sky Ladder Studio — 18 detik, tanpa suara." },
+      { flow: "https://flow.google.com/shared/video/0586f2ef-f8b6-4e0b-a93c-72550a3dfef2", cap: "Contoh video POV jalan di jembatan kaca atas jurang berkabut yang dibikin pakai Sky Ladder Studio — 10 detik." },
+      { flow: "https://flow.google.com/shared/video/3f43ea16-9959-4204-9ae0-0f69b0f19c73", cap: "Contoh video POV jalan di papan kayu tepi tebing, lautan awan di bawah, yang dibikin pakai Sky Ladder Studio — 10 detik." },
+    ],
     chips: ["34 Preset (Dropdown)", "9 Kategori Rute", "28 Aksi", "POV Realistis", "Anti-Drift"],
     about: [
       "Video POV orang manjat di ketinggian itu nagih banget ditonton — kaki di anak tangga besi yang hilang ke kabut, tangan cengkeram batang pohon basah pas hujan, jurang jauh di bawah. Masalahnya, nyuruh AI bikin yang kayak gitu susah: hasilnya sering ngayal, orangnya tiba-tiba berubah, kameranya muter nggak jelas. <strong>Sky Ladder Studio</strong> ngeracik prompt-nya buatmu sampai beres — kamu tinggal fokus bikin kontennya.",
@@ -659,6 +664,9 @@ function detailHTML(p){
     '<li>' + ICON_CHECK + ' Jalan di browser HP &amp; laptop</li>';
   var samples = (p.samples || []).map(function(s){
     var vlink = s.videoUrl ? '<p style="margin-top:10px"><a class="btn btn-ghost" href="' + s.videoUrl + '" target="_blank" rel="noopener">Lihat contoh videonya (18 detik)</a></p>' : '';
+    if (s.flow) {
+      return '<div class="sample-flow"><p style="font-size:.85rem;color:var(--ink2);margin:0 0 10px">' + esc(s.cap) + '</p><a class="btn btn-ghost" href="' + s.flow + '" target="_blank" rel="noopener">Tonton di Google Flow (10 detik)</a></div>';
+    }
     if (s.youtube) {
       return '<div class="tutorial-video"><iframe src="https://www.youtube.com/embed/' + s.youtube + '" title="Contoh video ' + esc(p.name) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p style="font-size:.85rem;color:var(--ink2)">' + esc(s.cap) + '</p>' + vlink;
     }
