@@ -519,7 +519,10 @@ var PRODUCTS = [
     saveNote: "Lagi promo — hemat Rp84.000 dari harga normal.",
     buyUrl: "https://lynk.id/muhjamilz/4lr424je61mz",
     tutorialVideo: "_t6hhD50wTk",
-    samples: [{ video: "https://drive.google.com/uc?export=download&id=1CJUYPMaI_DpNk4VLjFTnbFAenp1GlXyn", cap: "Contoh video badai yang dibikin pakai Studio Prompt Badai — petir, hujan miring, awan hitam. 18 detik, tanpa suara." }],
+    samples: [
+      { video: "https://drive.google.com/uc?export=download&id=1CJUYPMaI_DpNk4VLjFTnbFAenp1GlXyn", cap: "Contoh video badai yang dibikin pakai Studio Prompt Badai — petir, hujan miring, awan hitam. 18 detik, tanpa suara." },
+      { youtube: "Hhpj2eAOJEc", cap: "Contoh video suasana hujan yang dibikin pakai Studio Prompt Badai." },
+    ],
     chips: ["Mode Badai", "Mode Pemandangan", "Mode ASMR", "Prompt Gambar + Video", "Anti-Drift"],
     about: [
       "Pernah pengin bikin video badai yang kelihatan nyata — awan hitam, petir nyambar, hujan miring kena angin — tapi prompt yang kamu tulis hasilnya malah kayak kartun? <strong>Studio Prompt Badai</strong> dibuat buat masalah itu. Kamu tinggal pilih adegannya, atur sedikit, lalu salin prompt yang udah jadi. Nggak perlu hafal istilah teknis, nggak perlu coba-coba belasan kali sampai kredit habis.",
@@ -655,6 +658,9 @@ function detailHTML(p){
     '<li>' + ICON_CHECK + ' Jalan di browser HP &amp; laptop</li>';
   var samples = (p.samples || []).map(function(s){
     var vlink = s.videoUrl ? '<p style="margin-top:10px"><a class="btn btn-ghost" href="' + s.videoUrl + '" target="_blank" rel="noopener">Lihat contoh videonya (18 detik)</a></p>' : '';
+    if (s.youtube) {
+      return '<div class="tutorial-video"><iframe src="https://www.youtube.com/embed/' + s.youtube + '" title="Contoh video ' + esc(p.name) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p style="font-size:.85rem;color:var(--ink2)">' + esc(s.cap) + '</p>' + vlink;
+    }
     if (s.video) {
       return '<video class="sample-video" src="' + s.video + '" controls playsinline preload="metadata"></video><p style="font-size:.85rem;color:var(--ink2)">' + esc(s.cap) + '</p>' + vlink;
     }
